@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nyāya Rule-Based Logic Solver — Home</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="home-body">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero-3d-scene" id="heroScene">
+      <div class="orbit-ring ring-1"></div>
+      <div class="orbit-ring ring-2"></div>
+      <div class="float-shape shape-cube" id="cube">
+        <div class="face front">प्र</div>
+        <div class="face back">हे</div>
+        <div class="face right">उ</div>
+        <div class="face left">उप</div>
+        <div class="face top">नि</div>
+        <div class="face bottom">न्या</div>
+      </div>
+      <div class="float-shape shape-disc disc-1">सा</div>
+      <div class="float-shape shape-disc disc-2">पक्ष</div>
+      <div class="float-shape shape-disc disc-3">हेतु</div>
+    </div>
+
+    <div class="hero-content">
+      <p class="eyebrow">Nyāya Darśana &middot; Classical Indian Logic</p>
+      <h1 class="hero-title">न्याय<span class="hero-title-sub">Nyāya Rule-Based Logic Solver</span></h1>
+      <p class="hero-desc">
+        Explore and test formal inference using one of the world's oldest systematic logical
+        traditions — a school of Indian philosophy built entirely around the mechanics of
+        valid reasoning, evidence, and proof.
+      </p>
+      <a href="calculator.html" class="cta-btn">
+        <span>Launch the Solver</span>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============ WHAT IS NYAYA ============ -->
+  <main class="home-container">
+
+    <section class="info-card tilt-card">
+      <div class="info-card-inner">
+        <h2><span class="step-num">1</span> What is Nyāya?</h2>
+        <p>
+          <strong>Nyāya</strong> ("rule" or "method") is one of the six classical schools
+          (Ṣaḍdarśana) of Indian philosophy, founded on the systematic study of
+          <em>logic and epistemology</em>. Its foundational text, the
+          <strong>Nyāya Sūtra</strong>, attributed to the sage <strong>Gautama (Akṣapāda)</strong>,
+          lays out a rigorous framework for distinguishing valid knowledge (Pramāṇa) from error.
+        </p>
+        <p>
+          Unlike Western syllogistic logic, which centers on abstract propositional form,
+          Nyāya logic is deeply concerned with <em>how an inference is actually justified</em> —
+          through direct perception, comparison, testimony, and above all,
+          <strong>anumāna (inference)</strong>, the beating heart of this solver.
+        </p>
+      </div>
+    </section>
+
+    <section class="info-card tilt-card">
+      <div class="info-card-inner">
+        <h2><span class="step-num">2</span> The Pañca Avayava <span class="eng">(Five-Membered Syllogism)</span></h2>
+        <p>Every valid Nyāya inference is built from five interlocking members:</p>
+        <div class="mini-grid">
+          <div class="mini-block">
+            <span class="mini-num">1</span>
+            <h4>Pratijñā</h4>
+            <p>The proposition — the claim to be proved. <em>"The hill has fire."</em></p>
+          </div>
+          <div class="mini-block">
+            <span class="mini-num">2</span>
+            <h4>Hetu</h4>
+            <p>The reason — evidence supporting the claim. <em>"Because it has smoke."</em></p>
+          </div>
+          <div class="mini-block">
+            <span class="mini-num">3</span>
+            <h4>Udāharaṇa</h4>
+            <p>The universal example illustrating the rule. <em>"As in a kitchen."</em></p>
+          </div>
+          <div class="mini-block">
+            <span class="mini-num">4</span>
+            <h4>Upanaya</h4>
+            <p>Application of the rule back onto the subject. <em>"The hill has smoke too."</em></p>
+          </div>
+          <div class="mini-block">
+            <span class="mini-num">5</span>
+            <h4>Nigamana</h4>
+            <p>The conclusion, now logically secured. <em>"Therefore, the hill has fire."</em></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="info-card tilt-card">
+      <div class="info-card-inner">
+        <h2><span class="step-num">3</span> The Trairūpya <span class="eng">(Three Marks of a Valid Reason)</span></h2>
+        <p>
+          Not every Hetu is trustworthy. Nyāya logicians developed a strict three-part
+          test — the <strong>Trairūpya</strong> — that a reason must pass before it can
+          validly establish a conclusion:
+        </p>
+        <div class="trait-row">
+          <div class="trait-pill">
+            <strong>Pakṣa-dharmatā</strong>
+            <span>The reason must actually exist in the subject</span>
+          </div>
+          <div class="trait-pill">
+            <strong>Sapakṣa-sattva</strong>
+            <span>It must appear in cases similar to the claim</span>
+          </div>
+          <div class="trait-pill">
+            <strong>Vipakṣa-vyāvṛtti</strong>
+            <span>It must be absent from all dissimilar cases</span>
+          </div>
+        </div>
+        <p>
+          A reason that fails any of these tests commits a <strong>Hetvābhāsa</strong>
+          — a "fallacy of the reason" — and the resulting inference is logically unsound,
+          no matter how convincing it may sound on the surface.
+        </p>
+      </div>
+    </section>
+
+    <section class="info-card tilt-card highlight-card">
+      <div class="info-card-inner">
+        <h2><span class="step-num">4</span> What This Tool Does</h2>
+        <p>
+          The <strong>Nyāya Rule-Based Logic Solver</strong> lets you input your own
+          Pakṣa, Sādhya, Hetu, and Dṛṣṭānta, answer the three Trairūpya questions about
+          your reasoning, and instantly get:
+        </p>
+        <ul class="feature-list">
+          <li>A rule-based verdict — valid inference, or a named Hetvābhāsa fallacy</li>
+          <li>A full breakdown of which of the three characteristics passed or failed</li>
+          <li>An auto-generated, complete Pañca Avayava five-membered syllogism</li>
+          <li>A reference guide to every classical fallacy type</li>
+        </ul>
+        <a href="calculator.html" class="cta-btn cta-btn-secondary">
+          <span>Try the Solver Now</span>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>Nyāya Rule-Based Logic Solver — built on the classical Pañca Avayava &amp; Trairūpya framework of Indian logic (Nyāya Darśana). No login. No database. Runs entirely in your browser.</p>
+  </footer>
+
+<script src="home.js"></script>
+</body>
+</html>

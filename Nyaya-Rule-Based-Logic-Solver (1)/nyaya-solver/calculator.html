@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculator — Nyāya Rule-Based Logic Solver</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="back-link">&larr; Back to Home</a>
+      <h1>न्याय <span>Nyāya Rule-Based Logic Solver</span></h1>
+      <p class="tagline">Construct the Pañca Avayava syllogism &amp; test Hetu validity using classical Nyāya rules of inference</p>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- STEP 1: INPUT -->
+    <section class="card" id="input-card">
+      <h2><span class="step-num">1</span> Define Your Argument</h2>
+      <p class="hint">Enter the terms of your inference exactly as classical Nyāya defines them.</p>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="paksha">Pakṣa <span class="eng">(Subject)</span></label>
+          <input type="text" id="paksha" placeholder="e.g. The hill">
+        </div>
+
+        <div class="field">
+          <label for="sadhya">Sādhya <span class="eng">(Property to be proved)</span></label>
+          <input type="text" id="sadhya" placeholder="e.g. has fire">
+        </div>
+
+        <div class="field">
+          <label for="hetu">Hetu <span class="eng">(Reason / middle term)</span></label>
+          <input type="text" id="hetu" placeholder="e.g. has smoke">
+        </div>
+
+        <div class="field">
+          <label for="drishtanta">Dṛṣṭānta <span class="eng">(Example)</span></label>
+          <input type="text" id="drishtanta" placeholder="e.g. kitchen">
+        </div>
+      </div>
+
+      <h3 class="sub-heading">Trairūpya — The Three Characteristics of a Valid Hetu</h3>
+      <p class="hint">Answer based on your argument's logical facts. This drives the rule engine.</p>
+
+      <div class="triple-grid">
+        <div class="rule-q">
+          <label>1. Pakṣa-dharmatā</label>
+          <p class="q-desc">Does the Hetu actually exist in the Pakṣa? <br><em>(Is there really smoke on the hill?)</em></p>
+          <div class="toggle-group" data-key="pd">
+            <button class="toggle-btn" data-val="yes">Yes</button>
+            <button class="toggle-btn" data-val="no">No</button>
+          </div>
+        </div>
+
+        <div class="rule-q">
+          <label>2. Sapakṣa-sattva</label>
+          <p class="q-desc">Does the Hetu occur in Sapakṣa (cases similar to Sādhya)? <br><em>(Does smoke occur wherever there is fire, e.g. kitchen?)</em></p>
+          <div class="toggle-group" data-key="ss">
+            <button class="toggle-btn" data-val="yes">Yes</button>
+            <button class="toggle-btn" data-val="no">No</button>
+          </div>
+        </div>
+
+        <div class="rule-q">
+          <label>3. Vipakṣa-vyāvṛtti</label>
+          <p class="q-desc">Is the Hetu absent from Vipakṣa (cases dissimilar to Sādhya)? <br><em>(Is smoke absent wherever there is no fire, e.g. a lake?)</em></p>
+          <div class="toggle-group" data-key="vv">
+            <button class="toggle-btn" data-val="yes">Yes</button>
+            <button class="toggle-btn" data-val="no">No</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="field checkbox-field">
+        <input type="checkbox" id="viruddhaCheck">
+        <label for="viruddhaCheck">The Hetu actually proves the <strong>opposite</strong> of the Sādhya (contradiction present)</label>
+      </div>
+
+      <div class="field checkbox-field">
+        <input type="checkbox" id="badhitaCheck">
+        <label for="badhitaCheck">The Sādhya is already contradicted by direct perception or another stronger proof (Pramāṇa)</label>
+      </div>
+
+      <div class="field checkbox-field">
+        <input type="checkbox" id="satpratipakshaCheck">
+        <label for="satpratipakshaCheck">An equally strong counter-Hetu exists that proves the opposite conclusion</label>
+      </div>
+
+      <button id="solveBtn" class="solve-btn">Run Nyāya Solver</button>
+    </section>
+
+    <!-- STEP 2: RESULT -->
+    <section class="card" id="result-card" hidden>
+      <h2><span class="step-num">2</span> Verdict</h2>
+      <div id="verdictBox" class="verdict-box"></div>
+
+      <h3 class="sub-heading">Trairūpya Evaluation</h3>
+      <div id="ruleBreakdown" class="rule-breakdown"></div>
+    </section>
+
+    <!-- STEP 3: SYLLOGISM -->
+    <section class="card" id="syllogism-card" hidden>
+      <h2><span class="step-num">3</span> Pañca Avayava <span class="eng">(Five-Membered Syllogism)</span></h2>
+      <ol class="avayava-list" id="avayavaList"></ol>
+    </section>
+
+    <!-- REFERENCE -->
+    <section class="card reference-card">
+      <h2>Reference: Hetvābhāsa <span class="eng">(Fallacies of the Reason)</span></h2>
+      <div class="ref-grid">
+        <div class="ref-item">
+          <h4>Asiddha <span class="eng">(Unestablished)</span></h4>
+          <p>The Hetu does not actually exist in the Pakṣa. There is no smoke on the hill at all.</p>
+        </div>
+        <div class="ref-item">
+          <h4>Savyābhicāra <span class="eng">(Anaikāntika / Irregular)</span></h4>
+          <p>The Hetu is inconclusive — it occurs in both similar and dissimilar cases, e.g. "knowable" cannot prove "fire" since everything is knowable.</p>
+        </div>
+        <div class="ref-item">
+          <h4>Viruddha <span class="eng">(Contradictory)</span></h4>
+          <p>The Hetu actually proves the opposite of the intended Sādhya, occurring only in Vipakṣa.</p>
+        </div>
+        <div class="ref-item">
+          <h4>Satpratipakṣa <span class="eng">(Counterbalanced)</span></h4>
+          <p>An equally powerful counter-reason exists which proves the contradictory conclusion, neutralizing the original Hetu.</p>
+        </div>
+        <div class="ref-item">
+          <h4>Bādhita <span class="eng">(Non-Inferentially Contradicted)</span></h4>
+          <p>The Sādhya is already disproved by a stronger, independent means of valid knowledge (Pramāṇa), such as direct perception.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>Nyāya Rule-Based Logic Solver — built on the classical Pañca Avayava &amp; Trairūpya framework of Indian logic (Nyāya Darśana). No login. No database. Runs entirely in your browser.</p>
+  </footer>
+
+<script src="script.js"></script>
+</body>
+</html>
